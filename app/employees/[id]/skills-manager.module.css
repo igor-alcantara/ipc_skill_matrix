@@ -1,0 +1,84 @@
+.list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem 0;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.desc {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--foreground);
+    opacity: 0.7;
+}
+
+.actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.select {
+    padding: 0.25rem;
+    background: var(--background);
+    color: var(--foreground);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+.removeBtn {
+    background: #ff4d4f;
+    color: white;
+    border: none;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.form {
+    display: flex;
+    gap: 0.5rem;
+    background: var(--table-header-bg);
+    padding: 1rem;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+}
+
+.mainSelect {
+    flex: 1;
+    padding: 0.5rem;
+    background: var(--background);
+    color: var(--foreground);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+.profSelect {
+    width: 100px;
+    padding: 0.5rem;
+    background: var(--background);
+    color: var(--foreground);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+.addBtn {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.addBtn:disabled {
+    opacity: 0.6;
+}

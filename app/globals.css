@@ -1,13 +1,25 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --card-background: #171717;
+    --table-header-bg: #262626;
+    --border-color: #333;
+    --accent-color: #3291ff;
+    --primary-color: #3291ff;
+    --primary-hover: #0070f3;
   }
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --card-background: #ffffff;
+  --table-header-bg: #f8f9fa;
+  --border-color: #eaeaea;
+  --accent-color: #0070f3;
+  --primary-color: #0070f3;
+  --primary-hover: #0060df;
 }
 
 html,
