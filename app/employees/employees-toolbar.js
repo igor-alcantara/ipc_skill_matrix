@@ -7,10 +7,10 @@ import styles from './employees.module.css';
 
 export default function EmployeesToolbar({ teams, offices }) {
     const sortOptions = [
-        { label: 'Last Name (A-Z)', value: 'last_name_asc' },
-        { label: 'Last Name (Z-A)', value: 'last_name_desc' },
         { label: 'First Name (A-Z)', value: 'first_name_asc' },
         { label: 'First Name (Z-A)', value: 'first_name_desc' },
+        { label: 'Last Name (A-Z)', value: 'last_name_asc' },
+        { label: 'Last Name (Z-A)', value: 'last_name_desc' },
         { label: 'Title (A-Z)', value: 'title_asc' },
         { label: 'Title (Z-A)', value: 'title_desc' },
     ];

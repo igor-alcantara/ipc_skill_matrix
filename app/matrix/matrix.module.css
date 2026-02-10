@@ -23,7 +23,15 @@
     font-size: 1.25rem;
     font-weight: 700;
     margin: 0;
-    color: var(--foreground);
+    color: #ffffff;
+}
+
+.hint {
+    color: #ffffff;
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+    opacity: 0.9;
+    font-weight: normal;
 }
 
 .legend {

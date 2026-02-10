@@ -9,7 +9,7 @@ export async function GET(request) {
       LEFT JOIN Teams t ON e.team_id = t.team_id
       LEFT JOIN Offices o ON e.office_id = o.office_id
       LEFT JOIN Employees m ON e.manager_id = m.employee_id
-      ORDER BY e.last_name, e.first_name
+      ORDER BY e.first_name, e.last_name
     `;
         const employees = await execute(query);
         return NextResponse.json(employees);

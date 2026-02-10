@@ -50,7 +50,7 @@ async function getEmployees(searchParams) {
         'title_desc': 'e.title DESC, e.last_name ASC',
     };
 
-    const sortClause = sortMap[searchParams?.sort] || 'e.last_name ASC, e.first_name ASC';
+    const sortClause = sortMap[searchParams?.sort] || 'e.first_name ASC, e.last_name ASC';
     query += ` ORDER BY ${sortClause}`;
 
     try {

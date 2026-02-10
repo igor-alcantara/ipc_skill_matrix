@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import SkillsToolbar from './skills-toolbar';
 import styles from './skills.module.css';
 
@@ -9,6 +10,7 @@ export default function SkillsManager({ initialSkills, categories }) {
     const [search, setSearch] = useState('');
     const [filter, setFilter] = useState('');
     const [sort, setSort] = useState('name_asc');
+    const router = useRouter();
 
     // Filter and Sort Logic
     const filteredSkills = useMemo(() => {
@@ -46,6 +48,22 @@ export default function SkillsManager({ initialSkills, categories }) {
         return result;
     }, [initialSkills, search, filter, sort]);
 
+    const handleDelete = async (id) => {
+        if (!confirm('Are you sure you want to delete this skill?')) return;
+
+        try {
+            const res = await fetch(`/api/skills/${id}`, { method: 'DELETE' });
+            if (res.ok) {
+                router.refresh();
+            } else {
+                alert('Failed to delete skill');
+            }
+        } catch (error) {
+            console.error(error);
+            alert('Error deleting skill');
+        }
+    };
+
     return (
         <div className={styles.container}>
             <header className={styles.header}>
@@ -78,8 +96,14 @@ export default function SkillsManager({ initialSkills, categories }) {
                             <td>{skill.NAME}</td>
                             <td>{skill.CATEGORY_NAME || '-'}</td>
                             <td>{skill.DESCRIPTION}</td>
-                            <td>
+                            <td className={styles.actionsCell}>
                                 <Link href={`/skills/${skill.SKILL_ID}`} className={styles.actionLink}>Edit</Link>
+                                <button
+                                    onClick={() => handleDelete(skill.SKILL_ID)}
+                                    className={styles.deleteButton}
+                                >
+                                    Delete
+                                </button>
                             </td>
                         </tr>
                     ))}

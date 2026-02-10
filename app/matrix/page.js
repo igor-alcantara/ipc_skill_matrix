@@ -1,17 +1,28 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import SortSelect from '../components/SortSelect';
 import styles from './matrix.module.css';
 
 export default function MatrixPage() {
     const [data, setData] = useState({ skills: [], employees: [], assignments: {} });
     const [loading, setLoading] = useState(true);
-    const [viewMode, setViewMode] = useState('all'); // all, team, office filters later
+    const [viewMode, setViewMode] = useState('all');
     const [filters, setFilters] = useState({
         team: '',
         office: '',
         category: ''
     });
+    const [sort, setSort] = useState('first_name_asc'); // Default Sort
+
+    const sortOptions = [
+        { label: 'First Name (A-Z)', value: 'first_name_asc' },
+        { label: 'First Name (Z-A)', value: 'first_name_desc' },
+        { label: 'Last Name (A-Z)', value: 'last_name_asc' },
+        { label: 'Last Name (Z-A)', value: 'last_name_desc' },
+        { label: 'Title (A-Z)', value: 'title_asc' },
+        { label: 'Title (Z-A)', value: 'title_desc' },
+    ];
 
     useEffect(() => {
         fetchMatrixData();
@@ -91,6 +102,22 @@ export default function MatrixPage() {
         if (filters.team && emp.TEAM_NAME !== filters.team) return false;
         if (filters.office && emp.OFFICE_NAME !== filters.office) return false;
         return true;
+    }).sort((a, b) => {
+        switch (sort) {
+            case 'first_name_desc':
+                return b.FIRST_NAME.localeCompare(a.FIRST_NAME);
+            case 'last_name_asc':
+                return a.LAST_NAME.localeCompare(b.LAST_NAME);
+            case 'last_name_desc':
+                return b.LAST_NAME.localeCompare(a.LAST_NAME);
+            case 'title_asc':
+                return (a.TITLE || '').localeCompare(b.TITLE || '');
+            case 'title_desc':
+                return (b.TITLE || '').localeCompare(a.TITLE || '');
+            case 'first_name_asc':
+            default:
+                return a.FIRST_NAME.localeCompare(b.FIRST_NAME);
+        }
     });
 
     // Group skills by category (filtered)
@@ -106,7 +133,10 @@ export default function MatrixPage() {
     return (
         <div className={styles.container}>
             <div className={styles.header}>
-                <h1>Skills Matrix</h1>
+                <div>
+                    <h1>Skills Matrix</h1>
+                    <p className={styles.hint}>To see all skills available, filter by Category</p>
+                </div>
 
                 <div className={styles.controls}>
                     <select onChange={e => setFilters({ ...filters, team: e.target.value })} className={styles.filter}>
@@ -121,6 +151,7 @@ export default function MatrixPage() {
                         <option value="">All Categories</option>
                         {uniqueCategories.map(c => <option key={c} value={c}>{c}</option>)}
                     </select>
+                    <SortSelect options={sortOptions} value={sort} onChange={setSort} />
                 </div>
 
                 <div className={styles.legend}>

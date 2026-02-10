@@ -81,6 +81,26 @@
     font-weight: 500;
 }
 
+
+.actionsCell {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.deleteButton {
+    background: none;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    font-weight: 500;
+    padding: 0;
+}
+
+.deleteButton:hover {
+    text-decoration: underline;
+}
+
 .footer {
     margin-top: 2rem;
 }
