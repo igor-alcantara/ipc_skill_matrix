@@ -57,6 +57,9 @@ export default function LoginPage() {
                         />
                     </div>
                     <button type="submit" className={styles.button}>Login</button>
+                    <div className={styles.links}>
+                        <a href="/login/forgot-password" className={styles.link}>Forgot Password?</a>
+                    </div>
                 </form>
             </div>
         </div>

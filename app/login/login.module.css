@@ -69,3 +69,24 @@
   text-align: center;
   margin-bottom: 1rem;
 }
+
+.links {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.link {
+  color: var(--primary-color);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.success {
+  color: #10b981;
+  text-align: center;
+  margin-bottom: 1rem;
+}
